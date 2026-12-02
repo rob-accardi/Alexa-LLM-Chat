@@ -1,0 +1,4 @@
+virtual-environment/
+lambda_function.zip
+__pycache__/
+.vscode/

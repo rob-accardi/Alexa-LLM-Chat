@@ -28,7 +28,7 @@ AI_ATTITUDE = None
 VALID_POLLY_VOICES = ["Ivy", "Joanna", "Kendra", "Kimberly", "Salli", "Joey", "Justin", "Matthew", "Aditi", "Raveena", "Amy", "Emma", "Brian", "Nicole", "Russell"]
 POSSIBLE_PITCHES = ["-33.3%", "-30%", "-25%", "-23%", "-5%", "+0%", "+0%","+0%","+0%", "+0%", "+5%", "+10%", "+28%", "+35%", "+42%", "+50%"]
 
-AZURE_ENDPOINT = os.environ['AZURE_ENDPOINT']  # Azure OpenAI chat completions address, set in the Lambda settings
+AZURE_OPENAI_ENDPOINT = os.environ['AZURE_OPENAI_ENDPOINT']  # Azure OpenAI chat completions address, set in the Lambda settings
 AZURE_REQUEST_CONSTANTS = {
     'frequency_penalty': 1.6,
     'temperature': 1.11,
@@ -55,10 +55,10 @@ def build_system_message():
     
 
 def get_ai_response(messages):
-    url = AZURE_ENDPOINT
+    url = AZURE_OPENAI_ENDPOINT
     headers = {
         'Content-Type': 'application/json',
-        'api-key': os.environ['GRAPE_NUTS']
+        'api-key': os.environ['AZURE_OPENAI_KEY']
     }
     data = {
         'messages': messages,
